@@ -1,0 +1,5 @@
+# Mastering Databricks Unity Catalog | Chapter 4: Storage Management and Data Objects | 4.4 Managed and External Volumes | Volume Paths
+# FRAGMENT: the path pattern for volumes. It does not run on its own.
+
+/Volumes/<catalog>/<schema>/<volume>/<path>
+/Volumes/retail_prod/raw/landing/2026/11/orders.csv

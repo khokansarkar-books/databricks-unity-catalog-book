@@ -1,0 +1,10 @@
+# Mastering Databricks Unity Catalog | Chapter 18: Complete Hands-On Enterprise Unity Catalog Project | 18.2 Design Catalog and Schema Hierarchy
+
+sales_dev / sales_prod         owner: sales-data-owners
+  bronze  silver  gold  products
+customer_dev / customer_prod   owner: customer-data-owners
+  bronze  silver  gold  products  security
+supply_dev / supply_prod       owner: supply-data-owners
+  bronze  silver  gold  products
+shared_prod                    owner: platform-admins
+  reference  governance

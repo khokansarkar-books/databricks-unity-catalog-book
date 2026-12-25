@@ -1,0 +1,4 @@
+# Mastering Databricks Unity Catalog | Chapter 2: Unity Catalog Architecture and Core Components | 2.4 Managed Tables, External Tables, Views, and Volumes | Volumes
+# FRAGMENT: an example path. It does not run on its own.
+
+/Volumes/sales_prod/raw/landing_files/2026/11/orders.csv

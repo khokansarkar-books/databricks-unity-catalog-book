@@ -1,0 +1,12 @@
+# Mastering Databricks Unity Catalog | Chapter 15: Enterprise Unity Catalog Architecture and Design Patterns | 15.6 Domain-Based Catalog Design | A Standard Domain Layout
+
+retail_prod                 -- owner: retail-data-owners
+  bronze                    -- raw ingested data, engineers only
+  silver                    -- cleaned and conformed data
+  gold                      -- curated tables for the domain
+  products                  -- certified data products for consumers
+  ml                        -- models, features, and functions
+  landing                   -- volumes for incoming files
+shared_prod                 -- owner: enterprise-data-office
+  reference                 -- calendars, currencies, geographies
+  customer_master           -- golden customer records

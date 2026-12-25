@@ -1,0 +1,18 @@
+# Mastering Databricks Unity Catalog | Chapter 13: Automation Using APIs, CLI, Python SDK, and Terraform | 13.7 Governance as Code and CI/CD | The Pipeline
+# FRAGMENT: an excerpt of the workflow file. It does not run on its own.
+
+# .github/workflows/governance.yml (excerpt)
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: read }
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ vars.GOVERNANCE_SP_ID }}
+      DATABRICKS_AUTH_TYPE: github-oidc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init && terraform plan -out=plan.tfplan
+      - run: terraform show -json plan.tfplan > plan.json
+      - run: conftest test plan.json --policy policies/

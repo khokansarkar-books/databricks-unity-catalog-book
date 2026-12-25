@@ -1,0 +1,6 @@
+# Mastering Databricks Unity Catalog | Chapter 7: Metadata Management, Data Discovery, and Lineage | 7.6 Lineage APIs and System Tables | The Lineage REST API
+# FRAGMENT: the request line and parameters only. It does not run on its own.
+
+GET /api/2.0/lineage-tracking/table-lineage
+    ?table_name=acme_prod.sales.orders
+    &include_entity_lineage=true

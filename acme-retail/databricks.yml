@@ -1,0 +1,40 @@
+# Acme Retail | Declarative Automation Bundle for the orders pipeline (section 18.5)
+#
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+#   databricks bundle run -t dev acme_retail_orders
+#
+# Replace the host values with your workspace address. In production the
+# pipeline runs as retail-pipeline-sp (section 18.5, "Run as").
+bundle:
+  name: acme-retail
+
+resources:
+  pipelines:
+    acme_retail_orders:
+      name: acme_retail_orders
+      catalog: sales_prod
+      schema: bronze
+      serverless: true
+      libraries:
+        - file:
+            path: ./pipeline/orders_pipeline.sql
+      event_log:
+        catalog: sales_prod
+        schema: bronze
+        name: acme_retail_orders_event_log
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://<your-workspace-host>
+
+  prod:
+    mode: production
+    workspace:
+      host: https://<your-workspace-host>
+    run_as:
+      # The application ID of retail-pipeline-sp
+      service_principal_name: <retail-pipeline-sp-application-id>

@@ -1,0 +1,14 @@
+# Mastering Databricks Unity Catalog | Chapter 13: Automation Using APIs, CLI, Python SDK, and Terraform | 13.7 Governance as Code and CI/CD | Repository Layout
+
+governance/
+  modules/
+    domain_catalog/       # catalogs, schemas, storage, bindings
+    access_roles/         # grants generated from the access matrix
+  environments/
+    dev/  main.tf
+    prod/ main.tf
+  access/
+    retail.yaml           # roles, securables, privileges, expiry
+  policies/
+    no_user_grants.rego   # automated policy checks
+  .github/workflows/governance.yml
