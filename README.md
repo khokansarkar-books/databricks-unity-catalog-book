@@ -107,6 +107,12 @@ Then run [`acme-retail/sql/99_cleanup.sql`](acme-retail/sql/99_cleanup.sql). It 
 
 Unity Catalog changes quickly. If something does not work, open an issue with the section number, the error message and your cloud (AWS, Azure or Google Cloud).
 
+## Enjoying the book?
+
+If this book or its code helped you, please consider leaving a short, honest review on Amazon. Reviews help other engineers find the book and help keep the series up to date.
+
+**[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0HQQ1GY8Z)** · ⭐ Star this repository on GitHub
+
 ## Also in The Databricks Data and AI Engineering Series
 
 - *Databricks for Data Engineers*
